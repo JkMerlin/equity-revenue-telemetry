@@ -1,0 +1,20 @@
+name: equity-telemetry
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.2.*
+  - pandas=2.2.*
+  - scipy
+  - statsmodels
+  - scikit-learn
+  - matplotlib
+  - plotly
+  - requests
+  - beautifulsoup4
+  - lxml
+  - pytest
+  - ruff
+  - pip
+  - pip:
+      - yfinance

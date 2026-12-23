@@ -62,9 +62,12 @@ def align_point_in_time_panel(
 ) -> pd.DataFrame:
     """Merge daily prices with lagged quarterly revenue to prevent look-ahead leakage."""
     price_feat = compute_price_features(prices, vol_windows=vol_windows)
+    price_feat["Date"] = pd.to_datetime(price_feat["Date"]).astype("datetime64[us]")
 
     rev = revenue_clean.copy()
-    rev["available_date"] = pd.to_datetime(rev["Date"]) + pd.to_timedelta(filing_lag_days, unit="D")
+    rev["available_date"] = (
+        pd.to_datetime(rev["Date"]) + pd.to_timedelta(filing_lag_days, unit="D")
+    ).astype("datetime64[us]")
     rev = rev.sort_values("available_date").reset_index(drop=True)
 
     panel = pd.merge_asof(
@@ -76,3 +79,4 @@ def align_point_in_time_panel(
         suffixes=("", "_quarter_end"),
     )
     return panel
+

@@ -82,12 +82,22 @@ python -m src.dashboard
 
 ---
 
-## Key Insights & Visuals
+## Empirical Results (Point-in-Time, Zero Look-Ahead)
 
-*(Placeholder: Run `python -m src.dashboard` to populate `reports/figures/` and replace these links with your generated charts.)*
+Target: 21-day forward annualized realized volatility (`fwd_vol_21d_ann`), evaluated with Newey-West (HAC) OLS inference and expanding-window `TimeSeriesSplit` out-of-sample RMSE.
 
-* **Tesla (TSLA):** Sustained multi-year quarterly revenue acceleration coincided with a sharp re-rating of share price, though realized volatility remained elevated across growth-regime transitions.
-* **GameStop (GME):** Flat-to-declining seasonal revenue patterns sharply diverged from the 2021 price surge, illustrating the risk of relying purely on price momentum without fundamental cross-checks.
+| Ticker | Observations | HAC $R^2$ | `rev_yoy` Coef (HAC) | `rev_yoy` $p$-value | CV RMSE: Mean Baseline | CV RMSE: Ridge | CV RMSE: HistGradientBoosting |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **TSLA** | 4,029 | 0.201 | +0.0077 | 0.130 | 0.214 | **0.201** | 0.256 |
+| **GME** | 5,204 | 0.351 | -0.1623 | 0.145 | 0.639 | **0.574** | 0.632 |
+
+### Key Takeaways
+- **No false-positive fundamental signal:** After accounting for serial correlation with HAC standard errors and filing-lag alignment, lagged `rev_yoy` does not show a statistically significant effect on 21-day forward volatility at the 5% level for either TSLA or GME.
+- **Regularization beats tree complexity on noisy panels:** `Ridge` improves out-of-sample RMSE over the expanding-window mean baseline by ~6.1% on TSLA (`0.214` → `0.201`) and ~10.1% on GME (`0.639` → `0.574`), whereas `HistGradientBoostingRegressor` degrades on TSLA (`0.256`) due to overfitting.
+
+### Visual Telemetry
+![TSLA Telemetry](reports/figures/tsla_telemetry.png)
+![GME Telemetry](reports/figures/gme_telemetry.png)
 
 ---
 

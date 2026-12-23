@@ -1,0 +1,24 @@
+[
+  {
+    "ticker": "TSLA",
+    "target": "fwd_vol_21d_ann",
+    "n_obs": 4029,
+    "hac_r2": 0.20097168289159595,
+    "hac_coef_rev_yoy": 0.00770369153305178,
+    "hac_pval_rev_yoy": 0.12973149931098435,
+    "cv_rmse_baseline": 0.21433966940358581,
+    "cv_rmse_ridge": 0.201246651109454,
+    "cv_rmse_hgb": 0.2562735051868042
+  },
+  {
+    "ticker": "GME",
+    "target": "fwd_vol_21d_ann",
+    "n_obs": 5204,
+    "hac_r2": 0.3505945673648637,
+    "hac_coef_rev_yoy": -0.1622700508858097,
+    "hac_pval_rev_yoy": 0.1445379059152732,
+    "cv_rmse_baseline": 0.6389469100355076,
+    "cv_rmse_ridge": 0.5742294533878167,
+    "cv_rmse_hgb": 0.631914764951282
+  }
+]
